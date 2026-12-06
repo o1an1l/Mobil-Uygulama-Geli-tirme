@@ -1,35 +1,40 @@
 
-// React ve ekranda kullanacağımız bileşenleri ekliyoruz.
+// React Native içerisinden ekran ve düzenleme bileşenlerini alıyoruz.
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 
-// Ortak renk ve boşluk ayarlarımızı içeri aktarıyoruz.
+// Uygulamada kullanacağımız ortak tasarım ayarlarını ekliyoruz.
 import colors from './src/constants/colors';
 import spacing from './src/constants/spacing';
+
+// Kendi oluşturduğumuz yazı bileşenini içeri aktarıyoruz.
+import AppText from './src/components/common/AppText';
 
 // Uygulamanın başlangıç ekranını oluşturuyoruz.
 export default function App() {
   return (
     <View style={styles.container}>
 
-      {/* Uygulamanın adını gösteriyoruz. */}
-      <Text style={styles.title}>FreeShot</Text>
+      {/* Uygulamanın adını büyük başlık olarak gösteriyoruz. */}
+      <AppText variant="title">
+        FreeShot
+      </AppText>
 
-      {/* Uygulamanın amacını kısaca açıklıyoruz. */}
-      <Text style={styles.subtitle}>
+      {/* Uygulamanın amacını açıklayan alt başlığı gösteriyoruz. */}
+      <AppText variant="subtitle" style={styles.subtitle}>
         Ücretsiz Nişancı Oyunları
-      </Text>
+      </AppText>
 
-      {/* Şimdilik uygulamanın geliştirme aşamasında olduğunu belirtiyoruz. */}
-      <Text style={styles.info}>
+      {/* Uygulamanın geliştirme aşamasında olduğunu belirtiyoruz. */}
+      <AppText variant="body" color={colors.primary} style={styles.info}>
         Çok yakında yeni oyunlar burada!
-      </Text>
+      </AppText>
 
     </View>
   );
 }
 
-// Ekranın tasarım ayarlarını burada belirliyoruz.
+// Başlangıç ekranının tasarım ayarlarını burada tutuyoruz.
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -38,19 +43,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: spacing.medium,
   },
-  title: {
-    color: colors.text,
-    fontSize: 32,
-    fontWeight: 'bold',
-  },
+
   subtitle: {
-    color: colors.secondaryText,
-    fontSize: 16,
     marginTop: spacing.small,
   },
+
   info: {
-    color: colors.primary,
-    fontSize: 14,
     marginTop: spacing.large,
   },
 });
